@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="chatbot.css">
+
+<!-- Chat Launcher Button -->
+<div id="chat-launcher" onclick="toggleChat()">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+</div>
+
+<!-- Chat Widget Modal -->
+<div id="chat-widget" class="closed">
+  <div class="chat-header">
+    <div>
+      <h3>IDO Concierge</h3>
+      <span style="font-size: 11px; opacity: 0.8;">Online • Replies instantly</span>
+    </div>
+    <div class="chat-close" onclick="toggleChat()">×</div>
+  </div>
+  
+  <div class="status-toast" id="webhook-toast">✅ Valid 10-Digit Number - Webhook Sent!</div>
+
+  <div class="chat-messages" id="messages">
+    <div class="msg bot">Welcome to "I Do" Transportation! 💍 Whether you're planning a wedding, a corporate event, or an airport transfer, I'm here to handle the logistics so you don't have to.
+      <div class="bot-question">What kind of event are we planning for today?</div>
+    </div>
+  </div>
+  
+  <div class="quick-replies" id="quick-replies">
+    <div class="quick-reply" onclick="sendQuickReply('Get a Quote')">Get a Quote</div>
+    <div class="quick-reply" onclick="sendQuickReply('What vehicles do you have?')">Fleet Details</div>
+    <div class="quick-reply" onclick="sendQuickReply('Do you go to IAH?')">Airport Transfers</div>
+  </div>
+
+  <form class="chat-input" onsubmit="handleSend(event)">
+    <input type="text" id="userInput" placeholder="Type your message..." autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script src="chatbot.js"></script>
